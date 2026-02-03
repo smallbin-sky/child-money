@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小寶貝記帳系統 - 多人管理</title>
+    <meta name="description" content="專為多個小孩設計的記帳系統，輕鬆管理每個小孩的儲蓄與支出。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDKs -->
+    <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 側邊欄 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">💰</span>
+                <h1>寶貝錢包</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-dashboard">
+                    <span class="nav-icon">📊</span> 總覽介面
+                </button>
+                <div class="sidebar-divider">小孩列表</div>
+                <div id="children-nav-list" class="children-list">
+                    <!-- 動態生成小孩列表 -->
+                </div>
+                <button class="add-child-btn" id="open-add-child-modal">
+                    <span class="plus-icon">+</span> 新增小孩
+                </button>
+            </nav>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-info">
+                    <h2 id="current-view-title">家庭總覽</h2>
+                    <p id="current-view-date">2024年2月3日</p>
+                </div>
+                <div class="total-balance-card">
+                    <span class="label">總資產合計</span>
+                    <span class="amount" id="global-total">$0</span>
+                </div>
+            </header>
+
+            <section id="dashboard-view" class="view-section">
+                <div class="summary-cards" id="children-summary-grid">
+                    <!-- 小孩總覽卡片 -->
+                </div>
+            </section>
+
+            <section id="child-detail-view" class="view-section" style="display: none;">
+                <div class="child-header-stats">
+                    <div class="stat-card balance">
+                        <span class="stat-label">當前餘額</span>
+                        <span class="stat-value" id="detail-balance">$0</span>
+                    </div>
+                    <div class="stat-card income">
+                        <span class="stat-label">累積收入</span>
+                        <span class="stat-value" id="detail-income">$0</span>
+                    </div>
+                    <div class="stat-card expense">
+                        <span class="stat-label">累積支出</span>
+                        <span class="stat-value" id="detail-expense">$0</span>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <h3>交易紀錄</h3>
+                    <button class="primary-btn" id="open-transaction-modal">記一筆</button>
+                </div>
+
+                <div class="transaction-history">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>類別</th>
+                                <th>備註</th>
+                                <th>金額</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list">
+                            <!-- 交易紀錄 -->
+                        </tbody>
+                    </table>
+                    <div id="no-transactions" class="empty-state">
+                        暫無交易紀錄
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 新增小孩彈出視窗 -->
+    <div id="add-child-modal" class="modal">
+        <div class="modal-content">
+            <h3>新增小孩</h3>
+            <div class="form-group">
+                <label for="child-name">姓名</label>
+                <input type="text" id="child-name" placeholder="請輸入小孩姓名">
+            </div>
+            <div class="form-group">
+                <label for="initial-balance">初始金額</label>
+                <input type="number" id="initial-balance" value="0">
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-btn closeModal">取消</button>
+                <button class="primary-btn" id="save-child">確認新增</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 記一筆彈出視窗 -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="transaction-modal-title">記一筆</h3>
+            <div class="type-selector">
+                <button class="type-btn active" data-type="income">收入</button>
+                <button class="type-btn" data-type="expense">支出</button>
+            </div>
+            <div class="form-group">
+                <label for="trans-amount">金額</label>
+                <input type="number" id="trans-amount" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label for="trans-note">備註</label>
+                <input type="text" id="trans-note" placeholder="例如：紅包、買玩具">
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-btn closeModal">取消</button>
+                <button class="primary-btn" id="save-transaction">確認</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
